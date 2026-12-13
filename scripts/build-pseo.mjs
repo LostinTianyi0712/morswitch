@@ -1000,6 +1000,7 @@ ${sitemapUrls
   await fs.writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`, 'utf8');
   await fs.writeFile(path.join(DIST, 'llms.txt'), llmsLines.join('\n') + '\n', 'utf8');
   await fs.writeFile(path.join(DIST, '4a8d2f6e1c9b4730b5e2a7c4f8d16395.txt'), '4a8d2f6e1c9b4730b5e2a7c4f8d16395', 'utf8');
+  await fs.writeFile(path.join(DIST, 'googleaf7fc26adeb8fb99.html'), 'google-site-verification: googleaf7fc26adeb8fb99.html', 'utf8');
   await fs.writeFile(
     path.join(DIST, '_headers'),
     [
