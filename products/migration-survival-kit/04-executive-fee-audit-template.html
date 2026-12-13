@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Executive SaaS Payment &amp; MoR Migration Audit</title>
+  <style>
+    :root { --ink:#0b1f1a; --muted:#475569; --accent:#059669; --border:#d1d5db; --bg:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; line-height:1.5; }
+    .toolbar { max-width:860px; margin:0 auto 18px; padding:16px 20px; background:#fff; border:1px solid var(--border); border-radius:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .toolbar label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    .toolbar input, .toolbar select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:6px; font-size:14px; }
+    .btn { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; }
+    .sheet { max-width:860px; margin:0 auto; background:#fff; border:1px solid var(--border); border-radius:12px; padding:40px; }
+    .head { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid var(--accent); padding-bottom:16px; margin-bottom:24px; }
+    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
+    .kpi { border:1px solid var(--border); border-radius:8px; padding:14px; background:#f9fafb; }
+    .kpi span { font-size:11px; text-transform:uppercase; font-weight:700; color:var(--muted); display:block; }
+    .kpi strong { font-size:22px; display:block; margin-top:4px; }
+    table { width:100%; border-collapse:collapse; margin:16px 0 24px; font-size:13.5px; }
+    th, td { border-bottom:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f1f5f9; font-size:11.5px; text-transform:uppercase; color:var(--muted); }
+    tr.win td { background:#ecfdf5; font-weight:600; }
+    @media print {
+      body { background:#fff; padding:0; }
+      .toolbar { display:none !important; }
+      .sheet { border:none; border-radius:0; padding:0; max-width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><label>Company Name</label><input id="co" value="Acme AI Labs" /></div>
+    <div><label>Avg Plan Price ($)</label><input id="price" type="number" value="29" min="1" /></div>
+    <div><label>Monthly Orders</label><input id="orders" type="number" value="200" min="1" /></div>
+    <div><label>Intl Buyers (%)</label><input id="intl" type="number" value="55" min="0" max="100" /></div>
+    <div><label>Current Provider</label><select id="cur"><option value="ls">Lemon Squeezy (Sunset)</option><option value="stripe">Stripe Global + Billing + Tax</option><option value="paddle">Paddle (5% + $0.50)</option></select></div>
+    <div style="display:flex;align-items:flex-end"><button class="btn" onclick="window.print()" style="width:100%">Print / Save White-Label A4 PDF</button></div>
+  </div>
+
+  <article class="sheet">
+    <div class="head">
+      <div>
+        <div id="out-co" style="font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)">Acme AI Labs</div>
+        <h1 style="margin:6px 0 4px;font-size:24px">Executive Payment &amp; MoR Migration Audit</h1>
+        <div style="color:var(--muted);font-size:13px">True Effective Fee Breakdown, Global Tax Risk &amp; 12-Month Savings Projection</div>
+      </div>
+      <div id="out-date" style="font-size:12px;color:var(--muted)"></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Monthly Gross Volume</span><strong id="k-gross">$0</strong></div>
+      <div class="kpi"><span>Lowest-Fee MoR</span><strong id="k-win" style="color:var(--accent)">—</strong></div>
+      <div class="kpi"><span>Projected Annual Savings</span><strong id="k-save" style="color:var(--accent)">$0/yr</strong></div>
+    </div>
+
+    <h2 style="font-size:16px;margin:0 0 8px">1. Provider Fee &amp; Tax Liability Matrix</h2>
+    <table>
+      <thead><tr><th>Provider</th><th>Effective %</th><th>Monthly Fees</th><th>Monthly Net</th><th>Global Tax</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <h2 style="font-size:16px;margin:0 0 8px">2. Recommended Migration Decision</h2>
+    <p id="rec" style="font-size:14px;color:var(--muted)"></p>
+  </article>
+
+  <script>
+    const PROVIDERS = [
+      { id:'creem', name:'Creem (MoR)', base:0.039, fix:0.40, intl:0, sub:0, mo:0, mor:true },
+      { id:'paddle', name:'Paddle (MoR)', base:0.05, fix:0.50, intl:0, sub:0, mo:0, mor:true },
+      { id:'polar', name:'Polar.sh Pro (MoR)', base:0.038, fix:0.40, intl:0.015, sub:0, mo:20, mor:true },
+      { id:'dodo', name:'Dodo Payments (MoR)', base:0.04, fix:0.40, intl:0.015, sub:0.005, mo:0, mor:true },
+      { id:'stripe', name:'Stripe Global + Billing + Tax', base:0.029, fix:0.30, intl:0.025, sub:0.012, mo:0, mor:false },
+      { id:'ls', name:'Lemon Squeezy (Sunset)', base:0.05, fix:0.50, intl:0.015, sub:0.005, mo:0, mor:true }
+    ];
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    function update() {
+      const price = Math.max(1, +document.getElementById('price').value || 29);
+      const orders = Math.max(1, +document.getElementById('orders').value || 200);
+      const intl = Math.min(1, Math.max(0, (+document.getElementById('intl').value || 55) / 100));
+      const curId = document.getElementById('cur').value;
+      const gross = price * orders;
+      document.getElementById('out-co').textContent = document.getElementById('co').value || 'Company';
+      document.getElementById('out-date').textContent = 'Generated: ' + new Date().toISOString().slice(0, 10);
+      const res = PROVIDERS.map(p => {
+        const fee = gross * (p.base + p.intl * intl + p.sub) + orders * p.fix + p.mo;
+        return { ...p, fee, net: gross - fee, eff: (fee / gross) * 100 };
+      });
+      const activeMors = res.filter(r => r.mor && r.id !== 'ls').sort((a,b) => a.fee - b.fee);
+      const win = activeMors[0];
+      const cur = res.find(r => r.id === curId) || res[res.length - 1];
+      const annualSave = Math.max(0, (cur.fee - win.fee) * 12);
+      document.getElementById('k-gross').textContent = fmt(gross) + '/mo';
+      document.getElementById('k-win').textContent = win.name;
+      document.getElementById('k-save').textContent = fmt(annualSave) + '/yr';
+      document.getElementById('rows').innerHTML = res.sort((a,b) => a.fee - b.fee).map(r => `
+        <tr class="${r.id === win.id ? 'win' : ''}">
+          <td>${r.name}</td>
+          <td>${r.eff.toFixed(2)}%</td>
+          <td>${fmt(r.fee)}/mo</td>
+          <td>${fmt(r.net)}/mo</td>
+          <td>${r.mor ? 'MoR Handled' : 'DIY (You File)'}</td>
+        </tr>`).join('');
+      document.getElementById('rec').textContent =
+        `At ${fmt(gross)}/mo (${Math.round(intl*100)}% international buyers), switching from ${cur.name} to ${win.name} saves an estimated ${fmt(annualSave)}/year while keeping global VAT/Sales Tax off your balance sheet. If enterprise B2B VAT invoicing or procurement trust is a priority, compare Paddle as the secondary option.`;
+    }
+    ['co','price','orders','intl','cur'].forEach(id => document.getElementById(id).addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>

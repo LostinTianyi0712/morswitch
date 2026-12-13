@@ -1,0 +1,46 @@
+Country,Region,Tax_Type,Standard_Rate,Remote_Digital_B2C_Threshold,B2B_Reverse_Charge,Filing_Cadence,MoR_Recommended,Notes
+United States,North America,State Sales Tax,0%-10.25%,"$100,000 or 200 txns per state (varies; ~25+ states tax SaaS)",Exemption certificate where applicable,Monthly/Quarterly by state,Yes,Economic nexus varies by state; Stripe Tax calculates only and does not file
+United Kingdom,Europe,VAT,20%,£0 (from sale #1 for overseas B2C digital),Yes (valid UK VAT ID),Quarterly (HMRC),Yes,Overseas SaaS sellers must collect 20% VAT on B2C immediately
+Germany,Europe,VAT (EU OSS),19%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Strict invoice formatting and VIES validation required
+France,Europe,VAT (EU OSS),20%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under single EU OSS filing or MoR
+Netherlands,Europe,VAT (EU OSS),21%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,High SaaS buyer density; MoR removes OSS burden
+Spain,Europe,VAT (EU OSS),21%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Italy,Europe,VAT (EU OSS),22%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Strict e-invoicing for domestic entities; MoR simplifies foreign SaaS
+Sweden,Europe,VAT (EU OSS),25%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,High VAT rate makes B2B reverse charge crucial
+Denmark,Europe,VAT (EU OSS),25%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Poland,Europe,VAT (EU OSS),23%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Ireland,Europe,VAT (EU OSS),23%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Common European SaaS hub; B2B VAT ID validation key
+Belgium,Europe,VAT (EU OSS),21%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Austria,Europe,VAT (EU OSS),20%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Finland,Europe,VAT (EU OSS),25.5%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Standard VAT increased to 25.5%
+Portugal,Europe,VAT (EU OSS),23%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Mainland 23% (Azores/Madeira lower)
+Czech Republic,Europe,VAT (EU OSS),21%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Romania,Europe,VAT (EU OSS),19%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Hungary,Europe,VAT (EU OSS),27%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Highest standard VAT rate in EU
+Greece,Europe,VAT (EU OSS),24%,€0 for non-EU sellers (EU OSS),Yes (valid EU VAT ID via VIES),Quarterly (OSS),Yes,Covered under EU OSS
+Norway,Europe (Non-EU),VAT (VOEC),25%,NOK 50,000 in 12 months,Yes (valid Org number),Quarterly,Yes,Separate from EU OSS; VOEC scheme applies
+Switzerland,Europe (Non-EU),VAT,8.1%,CHF 100,000 global turnover (with Swiss sales),Reverse charge on some B2B,Quarterly,Yes,Global turnover test catches scaling SaaS unexpectedly
+Iceland,Europe (Non-EU),VAT,24%,ISK 2,000,000 in 12 months,Yes,Bi-monthly,Yes,Separate non-EU registration
+Canada,North America,GST / HST / QST,5%-15%,CAD $30,000 over 4 consecutive quarters,Yes (GST/HST number),Quarterly/Annual,Yes,Quebec (QST) and BC/SK/MB PST have separate provincial rules
+Australia,APAC,GST,10%,AUD $75,000 in 12 months,Yes (valid ABN),Quarterly,Yes,Simplified GST registration for non-residents
+New Zealand,APAC,GST,15%,NZD $60,000 in 12 months,Yes (valid NZ GST number),Quarterly,Yes,Applies broadly to remote digital services
+Japan,APAC,JCT,10%,JPY ¥10,000,000 taxable sales in base period,Yes (qualified invoice / B2B),Annual/Quarterly,Yes,Localized JPY pricing boosts checkout conversion
+Singapore,APAC,GST (OVR),9%,SGD $1M global AND SGD $100K Singapore B2C,Yes (valid SG GST reg),Quarterly,Yes,Overseas Vendor Registration regime
+South Korea,APAC,VAT,10%,KRW 0 for B2C electronic services,Yes (valid BRN),Quarterly,Yes,Simplified non-resident VAT portal required without MoR
+Taiwan,APAC,VAT,5%,TWD 480,000 annual B2C e-services,Yes (B2B self-assessed),Bi-monthly,Yes,Requires cloud e-invoice compliance for foreign B2C
+India,APAC,IGST (OIDAR),18%,INR 0 for remote B2C OIDAR services,Yes (valid GSTIN),Monthly,Yes,Strict OIDAR registration for foreign SaaS selling to Indian consumers
+Indonesia,APAC,VAT (PMSE),11%-12%,IDR 600M/yr or 12,000 traffic/yr (appointed),B2B self-assessed,Monthly/Quarterly,Yes,Tax authority appoints large foreign digital collectors
+Malaysia,APAC,Service Tax (SToDS),8%,MYR 500,000 in 12 months,B2B exemption rules apply,Quarterly,Yes,Digital service tax increased to 8%
+Thailand,APAC,VAT (e-Service),7%,THB 1,800,000 annual B2C e-services,Yes (valid Thai VAT ID),Monthly,Yes,No input tax credit under simplified non-resident e-service regime
+Vietnam,APAC,FCT (VAT + CIT),5%-10%,VND 0 (Foreign Contractor Tax portal),Yes (B2B withholding),Quarterly,Yes,Foreign supplier tax portal required for direct B2C
+Philippines,APAC,VAT (Digital),12%,PHP 3,000,000 annual gross sales,Yes (B2B reverse charge),Quarterly,Yes,Non-resident digital service VAT legislation
+Israel,MENA,VAT,17%-18%,Local threshold / B2C rules evolving,Yes,Monthly/Bi-monthly,Optional,Check current local guidance for high volume
+United Arab Emirates,MENA,VAT,5%,AED 0 for non-resident taxable supplies where buyer not registered,Yes (valid TRN),Quarterly,Yes,Zero threshold applies when supplying unregistered UAE consumers
+Saudi Arabia,MENA,VAT,15%,SAR 0 for non-resident B2C digital services,Yes (valid VAT ID),Monthly/Quarterly,Yes,Strict ZATCA e-invoicing and non-resident rules
+South Africa,Africa,VAT,15%,ZAR 1,000,000 in 12 months,Limited B2B exemption,Bi-monthly,Yes,Broad electronic services definition captures B2B and B2C
+Kenya,Africa,VAT + DST,16%,KES 0 for non-resident digital marketplace/services,Limited,Monthly,Yes,Simplified VAT registration on iTax
+Nigeria,Africa,VAT,7.5%,USD $25,000 annual digital supplies,Yes,Monthly,Yes,Significant Economic Presence rules
+Mexico,LATAM,IVA,16%,MXN 0 for foreign digital services to consumers,Limited,Monthly,Yes,Requires RFC registration and local legal rep if filing DIY
+Chile,LATAM,IVA,19%,CLP 0 for non-resident digital B2C services,Yes (valid RUT VAT payer),Monthly/Quarterly,Yes,Simplified SII foreign digital portal
+Colombia,LATAM,IVA,19%,COP 0 for foreign B2C digital services,Yes (B2B withholding),Bi-monthly,Yes,Separate digital presence rules for large revenue
+Brazil,LATAM,ISS / PIS / COFINS / CBS-IBS,Varies (tax reform transition),Complex local withholding/FX rules,Varies by municipality,Monthly,Yes,High compliance friction; MoR strongly advised

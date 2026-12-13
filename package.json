@@ -1,0 +1,16 @@
+{
+  "name": "morswitch",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Automated pSEO SaaS Payment, Merchant of Record (MoR) Fee Calculator & Lemon Squeezy Migration Hub",
+  "scripts": {
+    "build": "node scripts/build-pseo.mjs",
+    "distribute": "node scripts/generate-distribution.mjs",
+    "pipeline": "npm run build && npm run distribute",
+    "verify": "node scripts/verify-site.mjs",
+    "preview": "node scripts/preview-server.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

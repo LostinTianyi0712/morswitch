@@ -1,0 +1,72 @@
+# MoRSwitch
+> True SaaS Payment, Merchant of Record (MoR) Fee & Lemon Squeezy Migration Calculator
+> Verified 2026 fee schedules across 9 Merchant of Record & SaaS payment platforms (updated 2026-12-13).
+
+## Core Calculators & Guides
+- [SaaS Payment & MoR Take-Home Fee Calculator](https://morswitch.pages.dev/)
+- [2026 Lemon Squeezy Sunset Migration Guide & Savings Calculator](https://morswitch.pages.dev/migrate-from-lemon-squeezy/)
+
+## Provider Fee Deep-Dives
+- [Creem (3.9% + $0.40 flat)](https://morswitch.pages.dev/providers/creem/)
+- [Paddle (5.0% + $0.50 all-in)](https://morswitch.pages.dev/providers/paddle/)
+- [Polar.sh (Pro Tier) (3.8% + $0.40 + $20/mo (+1.5% intl))](https://morswitch.pages.dev/providers/polar-pro/)
+- [Polar.sh (Starter Free) (5.0% + $0.50 (+1.5% intl))](https://morswitch.pages.dev/providers/polar-starter/)
+- [Dodo Payments (4.0% + $0.40 (+1.5% intl, +0.5% sub))](https://morswitch.pages.dev/providers/dodo-payments/)
+- [Stripe (Global + Billing + Tax) (2.9% + $0.30 + add-ons (~5.6% eff.))](https://morswitch.pages.dev/providers/stripe-global/)
+- [FastSpring (~5.9% + $0.50 baseline (custom volume))](https://morswitch.pages.dev/providers/fastspring/)
+- [Gumroad (10% + $0.50 direct (30% Discover))](https://morswitch.pages.dev/providers/gumroad/)
+- [Lemon Squeezy (Legacy / Sunset) (5.0% + $0.50 (+1.5% intl, +0.5% sub))](https://morswitch.pages.dev/providers/lemon-squeezy/)
+
+## Head-to-Head Provider Comparisons
+- [Creem vs Paddle](https://morswitch.pages.dev/compare/creem-vs-paddle/)
+- [Creem vs Polar.sh (Pro Tier)](https://morswitch.pages.dev/compare/creem-vs-polar-pro/)
+- [Creem vs Dodo Payments](https://morswitch.pages.dev/compare/creem-vs-dodo-payments/)
+- [Creem vs Stripe (Global + Billing + Tax)](https://morswitch.pages.dev/compare/creem-vs-stripe-global/)
+- [Creem vs FastSpring](https://morswitch.pages.dev/compare/creem-vs-fastspring/)
+- [Creem vs Gumroad](https://morswitch.pages.dev/compare/creem-vs-gumroad/)
+- [Creem vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/creem-vs-lemon-squeezy/)
+- [Paddle vs Polar.sh (Pro Tier)](https://morswitch.pages.dev/compare/paddle-vs-polar-pro/)
+- [Paddle vs Dodo Payments](https://morswitch.pages.dev/compare/paddle-vs-dodo-payments/)
+- [Paddle vs Stripe (Global + Billing + Tax)](https://morswitch.pages.dev/compare/paddle-vs-stripe-global/)
+- [Paddle vs FastSpring](https://morswitch.pages.dev/compare/paddle-vs-fastspring/)
+- [Paddle vs Gumroad](https://morswitch.pages.dev/compare/paddle-vs-gumroad/)
+- [Paddle vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/paddle-vs-lemon-squeezy/)
+- [Polar.sh (Pro Tier) vs Dodo Payments](https://morswitch.pages.dev/compare/polar-pro-vs-dodo-payments/)
+- [Polar.sh (Pro Tier) vs Stripe (Global + Billing + Tax)](https://morswitch.pages.dev/compare/polar-pro-vs-stripe-global/)
+- [Polar.sh (Pro Tier) vs FastSpring](https://morswitch.pages.dev/compare/polar-pro-vs-fastspring/)
+- [Polar.sh (Pro Tier) vs Gumroad](https://morswitch.pages.dev/compare/polar-pro-vs-gumroad/)
+- [Polar.sh (Pro Tier) vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/polar-pro-vs-lemon-squeezy/)
+- [Dodo Payments vs Stripe (Global + Billing + Tax)](https://morswitch.pages.dev/compare/dodo-payments-vs-stripe-global/)
+- [Dodo Payments vs FastSpring](https://morswitch.pages.dev/compare/dodo-payments-vs-fastspring/)
+- [Dodo Payments vs Gumroad](https://morswitch.pages.dev/compare/dodo-payments-vs-gumroad/)
+- [Dodo Payments vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/dodo-payments-vs-lemon-squeezy/)
+- [Stripe (Global + Billing + Tax) vs FastSpring](https://morswitch.pages.dev/compare/stripe-global-vs-fastspring/)
+- [Stripe (Global + Billing + Tax) vs Gumroad](https://morswitch.pages.dev/compare/stripe-global-vs-gumroad/)
+- [Stripe (Global + Billing + Tax) vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/stripe-global-vs-lemon-squeezy/)
+- [FastSpring vs Gumroad](https://morswitch.pages.dev/compare/fastspring-vs-gumroad/)
+- [FastSpring vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/fastspring-vs-lemon-squeezy/)
+- [Gumroad vs Lemon Squeezy (Legacy / Sunset)](https://morswitch.pages.dev/compare/gumroad-vs-lemon-squeezy/)
+
+## Fee Comparisons by Exact Plan Price
+- [$9/mo Micro-SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/9-month-saas/)
+- [$19/mo Indie SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/19-month-saas/)
+- [$29/mo Pro SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/29-month-saas/)
+- [$49/mo B2B SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/49-month-saas/)
+- [$79/mo Team SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/79-month-saas/)
+- [$99/mo Growth SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/99-month-saas/)
+- [$199/mo Agency SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/199-month-saas/)
+- [$299/mo Enterprise SaaS Fee Breakdown](https://morswitch.pages.dev/pricing/299-month-saas/)
+- [$9 One-Time Digital Template Fee Breakdown](https://morswitch.pages.dev/pricing/9-digital-product/)
+- [$29 Digital Product / Boilerplate Fee Breakdown](https://morswitch.pages.dev/pricing/29-digital-product/)
+- [$49 Lifetime Deal (LTD) Fee Breakdown](https://morswitch.pages.dev/pricing/49-lifetime-deal/)
+- [$99 SaaS Kit / Course Fee Breakdown](https://morswitch.pages.dev/pricing/99-course-or-kit/)
+
+## Global SaaS Tax & Market Guides
+- [Selling SaaS to US Buyers (Multi-State Sales Tax Nexus)](https://morswitch.pages.dev/markets/us-sales-tax/)
+- [Selling SaaS & Digital Goods to EU Customers (EU VAT OSS)](https://morswitch.pages.dev/markets/eu-vat/)
+- [Selling SaaS to UK Customers (UK HMRC VAT)](https://morswitch.pages.dev/markets/uk-vat/)
+- [Global SaaS Billing for China-Based Indie Hackers & Exporters](https://morswitch.pages.dev/markets/china-indie-exporter/)
+- [Global USD SaaS Billing for India & Southeast Asia Founders](https://morswitch.pages.dev/markets/india-sea-founder/)
+- [Selling SaaS to Canadian Buyers (GST / HST / QST)](https://morswitch.pages.dev/markets/canada-gst-hst/)
+- [Selling SaaS to Australian Buyers (10% GST)](https://morswitch.pages.dev/markets/australia-gst/)
+- [Selling SaaS to Japanese Buyers (10% JCT)](https://morswitch.pages.dev/markets/japan-jct/)

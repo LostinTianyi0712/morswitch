@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lemon Squeezy Sunset Migration Guide &amp; Best MoR Alternatives (2026) | MoRSwitch</title>
+  <meta name="description" content="Compare Creem, Paddle, Polar.sh, Dodo Payments, and Stripe as Lemon Squeezy replacements. Calculate exact annual fee savings and follow the zero-downtime migration checklist." />
+  <link rel="canonical" href="https://morswitch.pages.dev/migrate-from-lemon-squeezy/" />
+  <meta property="og:title" content="Lemon Squeezy Sunset Migration Guide &amp; Best MoR Alternatives (2026) | MoRSwitch" />
+  <meta property="og:description" content="Compare Creem, Paddle, Polar.sh, Dodo Payments, and Stripe as Lemon Squeezy replacements. Calculate exact annual fee savings and follow the zero-downtime migration checklist." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://morswitch.pages.dev/migrate-from-lemon-squeezy/" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">MS</span>
+        <span>MoRSwitch</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#calculator" data-i18n="nav.calc">Fee Calculator</a>
+        <a href="/migrate-from-lemon-squeezy/" data-i18n="nav.migrate">Lemon Squeezy Migration</a>
+        <a href="/#comparisons" data-i18n="nav.compare">Comparisons</a>
+        <a href="/#pricing" data-i18n="nav.pricing">By Plan Price</a>
+        <a href="/#markets" data-i18n="nav.markets">Global Tax</a>
+      </nav>
+      <div class="header-right">
+        <select id="lang-switch" class="lang-switch" aria-label="Language">
+          <option value="en">EN · English</option>
+<option value="zh">简体中文</option>
+<option value="zh-TW">繁體中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="es">Español</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+        </select>
+        <span class="badge badge-green">Updated 2026-12-13</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="breadcrumb"><a href="/">Home</a> / Lemon Squeezy Migration Guide (2026)</div>
+      <div class="hero-meta">
+        <span class="badge badge-red">Lemon Squeezy Sunset Action Guide</span>
+        <span class="badge badge-green">Zero-Downtime Playbook</span>
+      </div>
+      <h1 data-i18n="mig.title">Best Lemon Squeezy Alternatives &amp; Migration Savings Calculator (2026)</h1>
+      <p class="lead" data-i18n="mig.lead">
+        With Lemon Squeezy winding down payment processing, migrating is also an opportunity to cut your effective payment drag from ~7.5% down to 4.5%–5.5%. Calculate your exact annual savings and follow the 4-step migration checklist below.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Interactive Migration Savings Calculator (Baseline: Lemon Squeezy)</h2>
+        <p>Enter your current plan price, monthly subscribers, and international buyer share.</p>
+      </div>
+      
+  <div id="ms-calc" data-default-current="lemon-squeezy" class="calc-layout">
+    <div class="card no-print">
+      <h3 style="margin:0 0 14px" data-i18n="calc.title">Your SaaS Billing Profile</h3>
+      <div class="field-row">
+        <div class="field">
+          <label for="ms-price" data-i18n="calc.price">Price per Sale ($)</label>
+          <input id="ms-price" type="number" min="1" value="29" />
+        </div>
+        <div class="field">
+          <label for="ms-orders" data-i18n="calc.orders">Monthly Orders</label>
+          <input id="ms-orders" type="number" min="1" value="200" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="ms-intl"><span data-i18n="calc.intl">International Buyers %</span><span id="ms-intl-val" class="mono">50%</span></label>
+        <input id="ms-intl" type="range" min="0" max="100" step="5" value="50" />
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="calc.subTitle">Recurring Subscriptions</strong><div style="font-size:0.75rem;color:var(--text-soft)" data-i18n="calc.subSub">Triggers +0.5%–1.2% add-ons on some providers</div></div>
+        <input id="ms-sub" type="checkbox" checked style="width:18px;height:18px" />
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="calc.morTitle">Require MoR Global Tax</strong><div style="font-size:0.75rem;color:var(--text-soft)" data-i18n="calc.morSub">Exclude DIY Stripe where you file VAT/Sales Tax</div></div>
+        <input id="ms-mor-only" type="checkbox" checked style="width:18px;height:18px" />
+      </div>
+      <div class="field">
+        <label for="ms-current" data-i18n="calc.current">Compare Savings Against Current Provider</label>
+        <select id="ms-current"></select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button type="button" id="ms-btn-share" class="btn btn-primary" data-i18n="btn.share">Copy Share Link</button>
+        <button type="button" id="ms-btn-csv" class="btn btn-outline" data-i18n="btn.csv">Export CSV Audit</button>
+        <button type="button" id="ms-btn-print" class="btn btn-dark" data-i18n="btn.print">Print PDF Report</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="kpi.gross">Monthly Gross Volume</div>
+          <div class="kpi-value mono" id="ms-kpi-gross">$0</div>
+          <div class="kpi-sub" data-i18n="kpi.grossSub">Before payment &amp; MoR fees</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="kpi.winner">Lowest-Fee Winner</div>
+          <div class="kpi-value" id="ms-kpi-winner" style="color:var(--accent-dark)">—</div>
+          <div class="kpi-sub" id="ms-kpi-winner-sub">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="kpi.save">Annual Fee Savings</div>
+          <div class="kpi-value mono" id="ms-kpi-save" style="color:var(--accent-dark)">$0/yr</div>
+          <div class="kpi-sub" id="ms-kpi-save-sub">—</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th.prov">Provider</th>
+              <th data-i18n="th.eff">Effective Fee</th>
+              <th data-i18n="th.fees">Monthly Fees</th>
+              <th data-i18n="th.net">Monthly Net Take-Home</th>
+              <th data-i18n="th.tax">Global Tax</th>
+            </tr>
+          </thead>
+          <tbody id="ms-rank-tbody"></tbody>
+        </table>
+      </div>
+      <div class="disclosure-bar" data-i18n="calc.note">
+        <strong>Objective Comparison Note:</strong> Table ranks strictly by published transaction + recurring + international card math. Always factor in payout wire/FX fees (e.g. Creem transfer fees vs Paddle ACH/SEPA thresholds) and B2B enterprise VAT invoicing maturity before choosing.
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>$5,800/mo SaaS Benchmark ($29/mo × 200 Users · 50% Intl): Savings vs Lemon Squeezy</h2>
+        <p>Lemon Squeezy effective fee on this benchmark: <strong class="mono">7.97% ($462.50/mo)</strong>.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Replacement Provider</th><th>Effective Fee</th><th>Monthly Fees</th><th>Annual Delta vs LS</th><th>Global Tax</th></tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><a href="/providers/creem/"><strong>Creem</strong></a></td>
+        <td class="mono">5.28%</td>
+        <td class="mono">$306.20/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $1,876/yr</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/polar-pro/"><strong>Polar.sh (Pro Tier)</strong></a></td>
+        <td class="mono">6.27%</td>
+        <td class="mono">$363.90/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $1,183/yr</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/stripe-global/"><strong>Stripe (Global + Billing + Tax)</strong></a></td>
+        <td class="mono">6.38%</td>
+        <td class="mono">$370.30/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $1,106/yr</td>
+        <td><span class="badge badge-red">No (DIY Tax)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/dodo-payments/"><strong>Dodo Payments</strong></a></td>
+        <td class="mono">6.63%</td>
+        <td class="mono">$384.50/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $936.00/yr</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/paddle/"><strong>Paddle</strong></a></td>
+        <td class="mono">6.72%</td>
+        <td class="mono">$390.00/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $870.00/yr</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/polar-starter/"><strong>Polar.sh (Starter Free)</strong></a></td>
+        <td class="mono">7.47%</td>
+        <td class="mono">$433.50/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $348.00/yr</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/fastspring/"><strong>FastSpring</strong></a></td>
+        <td class="mono">7.62%</td>
+        <td class="mono">$442.20/mo</td>
+        <td class="mono" style="color:var(--accent-dark);font-weight:700">Save $243.60/yr</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr>
+      <tr>
+        <td><a href="/providers/gumroad/"><strong>Gumroad</strong></a></td>
+        <td class="mono">11.72%</td>
+        <td class="mono">$680.00/mo</td>
+        <td class="mono" style="color:var(--red);font-weight:700">Costs $2,610/yr more</td>
+        <td><span class="badge badge-green">Yes (MoR)</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="card">
+        <h2 style="margin-top:0">Quick Decision Matrix: Which Replacement Fits You?</h2>
+        <ul style="padding-left:18px;color:var(--text-muted);margin:0">
+          <li style="margin-bottom:10px"><strong>Pick <a href="/providers/creem/">Creem</a></strong> if you want the <strong>lowest flat MoR rate (3.9%+$0.40)</strong> with 0% international card surcharge and $0 monthly fee.</li>
+          <li style="margin-bottom:10px"><strong>Pick <a href="/providers/paddle/">Paddle</a></strong> if you sell <strong>B2B SaaS ($49+/mo)</strong> and need rock-solid VAT invoicing, Retain dunning, and enterprise trust.</li>
+          <li style="margin-bottom:10px"><strong>Pick <a href="/providers/polar-pro/">Polar.sh Pro</a></strong> if you run an <strong>open-source or US-heavy developer tool</strong> past $2K MRR and love GitHub-native workflows.</li>
+          <li style="margin-bottom:10px"><strong>Pick <a href="/providers/dodo-payments/">Dodo Payments</a></strong> if you are a founder in <strong>India / SEA / emerging markets</strong> wanting fast MoR onboarding.</li>
+          <li><strong>Pick <a href="/providers/stripe-global/">Stripe</a></strong> only if 80%+ buyers are domestic US and you have a US entity + CPA handling multi-state sales tax.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:var(--accent);background:var(--accent-soft)">
+        <span class="badge badge-green" data-i18n="mig.freeTag">100% FREE MIGRATION STACK</span>
+        <h2 style="margin:10px 0 8px" data-i18n="mig.freeTitle">Fastest Path Off Lemon Squeezy</h2>
+        <p style="margin:0 0 12px;color:var(--text-muted);font-size:0.9rem">
+          Everything on MoRSwitch is 100% free—use our live calculator above, export your CSV/PDF audit, and open your replacement MoR account directly:
+        </p>
+        <ul style="padding-left:18px;margin:0 0 14px;font-size:0.88rem">
+          <li style="margin-bottom:6px">4-Phase Zero-Downtime Lemon Squeezy Migration Checklist</li><li style="margin-bottom:6px">Interactive 9-Provider Effective Fee &amp; International Surcharge Calculator</li><li style="margin-bottom:6px">Instant CSV Audit Export, Print PDF Report &amp; Shareable Audit Links</li>
+        </ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://www.creem.io/?utm_source=morswitch" data-track="migrate-aff-creem" target="_blank" rel="noopener sponsored">Start Free with Creem (3.9%) &rarr;</a>
+          <a class="btn btn-outline" href="https://www.paddle.com/?utm_source=morswitch" data-track="migrate-aff-paddle" target="_blank" rel="noopener sponsored">Explore Paddle (B2B MoR) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2 style="margin-top:0">4-Phase Zero-Downtime Subscription Migration Checklist</h2>
+        <ol style="padding-left:20px;color:var(--text-muted);margin:0">
+          <li style="margin-bottom:8px"><strong>Phase 1 — Freeze New Signups on Lemon Squeezy:</strong> Point new pricing page checkouts to Creem/Paddle/Polar first while keeping existing webhooks live in parallel.</li>
+          <li style="margin-bottom:8px"><strong>Phase 2 — Dual Webhook Router:</strong> Normalize subscription status (<code>active</code>, <code>past_due</code>, <code>canceled</code>) in your database by provider prefix so both legacy and new customers coexist cleanly.</li>
+          <li style="margin-bottom:8px"><strong>Phase 3 — Incentivized Card Re-Auth / Token Import:</strong> Request Stripe/card token export if moving to a compatible processor, or email active subscribers a 1-click renewal link with a 1-month loyalty bonus.</li>
+          <li><strong>Phase 4 — Tax Archive &amp; Decommission:</strong> Download all historical VAT/Sales Tax remittance statements from Lemon Squeezy before final account closure.</li>
+        </ol>
+      </div>
+    </section>
+
+    
+  <section class="section">
+    <div class="section-head">
+      <h2 data-i18n="aff.title">Recommended MoR &amp; Global Payout Stack</h2>
+      <p data-i18n="aff.sub">Cut both checkout fees and cross-border FX wire losses — partner links keep MoRSwitch free.</p>
+    </div>
+    <div class="grid-4">
+      
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">3.9% + $0.40 · 0% Intl Surcharge</span>
+            <h3>Creem (Lowest Flat MoR)</h3>
+            <p>Built for bootstrapped SaaS &amp; AI founders migrating off Lemon Squeezy. Handles tax in 50+ countries without international card markups.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.creem.io/?utm_source=morswitch" data-track="aff-creem" target="_blank" rel="noopener sponsored">Start with Creem &rarr;</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">5.0% + $0.50 · Full Global Tax</span>
+            <h3>Paddle (Enterprise B2B MoR)</h3>
+            <p>The battle-tested MoR for scaling B2B SaaS needing automated VAT invoicing, multi-currency checkout, and chargeback protection.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.paddle.com/?utm_source=morswitch" data-track="aff-paddle" target="_blank" rel="noopener sponsored">Explore Paddle &rarr;</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">Save 2%–4% on FX Payouts</span>
+            <h3>Wise Business Multi-Currency</h3>
+            <p>Receive USD, EUR, and GBP payouts from MoRs with mid-market exchange rates instead of losing 3%+ to traditional bank wires.</p>
+          </div>
+          <a class="btn btn-outline" href="https://wise.com/business/?utm_source=morswitch" data-track="aff-wise" target="_blank" rel="noopener sponsored">Cut FX Payout Fees &rarr;</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">Global SaaS Payout Accounts</span>
+            <h3>Airwallex Global Treasury</h3>
+            <p>Open local receiving accounts in 20+ currencies for international founders operating US/HK/SG/EU entities.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.airwallex.com/?utm_source=morswitch" data-track="aff-airwallex" target="_blank" rel="noopener sponsored">Open Global Account &rarr;</a>
+        </div>
+    </div>
+  </section>
+    
+  <section class="newsletter-box">
+    <div>
+      <span class="badge badge-green" style="margin-bottom:8px" data-i18n="nl.tag">FOUNDER TAX &amp; FEE BRIEF</span>
+      <h2 data-i18n="nl.title">Get MoR Fee Changes &amp; Global SaaS Tax Threshold Alerts</h2>
+      <p data-i18n="nl.desc">Monthly founder brief covering Merchant of Record pricing updates, Lemon Squeezy sunset deadlines, and VAT/Sales Tax nexus changes.</p>
+    </div>
+    <form class="newsletter-form" action="" method="POST">
+      <input type="email" name="email" required placeholder="founder@saas.com" aria-label="Email address" />
+      <button type="submit" class="btn btn-primary" data-i18n="nl.btn">Subscribe Free</button>
+      <div class="newsletter-msg" aria-live="polite"></div>
+    </form>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div style="max-width:740px">
+        <strong>MoRSwitch</strong> — True SaaS Payment, Merchant of Record (MoR) Fee &amp; Lemon Squeezy Migration Calculator
+        <div style="margin-top:4px">Rates verified as of 2026-12-13. Informational estimates; consult a tax advisor for local nexus obligations.</div>
+        <div style="margin-top:6px;font-size:0.78rem;color:var(--text-soft)">Editorial &amp; Affiliate Disclosure: MoRSwitch is 100% free and reader-supported. Some outbound links to payment providers or FX platforms are affiliate links—clicking them never increases your rate and never changes our mathematical fee formulas.</div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/migrate-from-lemon-squeezy/" data-i18n="nav.migrate">Lemon Squeezy Migration</a>
+        <a href="/legal/#terms" data-i18n="footer.terms">Terms</a>
+        <a href="/legal/#privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="/legal/#disclosure" data-i18n="footer.disclosure">Disclosure</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+  
+</body>
+</html>

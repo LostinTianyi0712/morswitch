@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SaaS Payment &amp; MoR Fee Calculator (Creem vs Paddle vs Polar vs Dodo vs Stripe) | MoRSwitch</title>
+  <meta name="description" content="Compare real effective fees including international surcharges, subscription add-ons, and global tax handling across Creem, Paddle, Polar.sh, Dodo Payments, Stripe, and Lemon Squeezy." />
+  <link rel="canonical" href="https://morswitch.pages.dev/" />
+  <meta property="og:title" content="SaaS Payment &amp; MoR Fee Calculator (Creem vs Paddle vs Polar vs Dodo vs Stripe) | MoRSwitch" />
+  <meta property="og:description" content="Compare real effective fees including international surcharges, subscription add-ons, and global tax handling across Creem, Paddle, Polar.sh, Dodo Payments, Stripe, and Lemon Squeezy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://morswitch.pages.dev/" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MoRSwitch","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"True SaaS Payment, Merchant of Record (MoR) Fee & Lemon Squeezy Migration Calculator"}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">MS</span>
+        <span>MoRSwitch</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#calculator" data-i18n="nav.calc">Fee Calculator</a>
+        <a href="/migrate-from-lemon-squeezy/" data-i18n="nav.migrate">Lemon Squeezy Migration</a>
+        <a href="/#comparisons" data-i18n="nav.compare">Comparisons</a>
+        <a href="/#pricing" data-i18n="nav.pricing">By Plan Price</a>
+        <a href="/#markets" data-i18n="nav.markets">Global Tax</a>
+      </nav>
+      <div class="header-right">
+        <select id="lang-switch" class="lang-switch" aria-label="Language">
+          <option value="en">EN · English</option>
+<option value="zh">简体中文</option>
+<option value="zh-TW">繁體中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="es">Español</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+        </select>
+        <span class="badge badge-green">Updated 2026-12-13</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="calculator">
+      <div class="alert-banner">
+        <div data-i18n="alert.ls"><strong>2026 Alert — Lemon Squeezy Payment Processing Sunset:</strong> Compare true replacement fees across Creem, Paddle, Polar.sh, Dodo Payments &amp; Stripe before migrating active subscriptions.</div>
+        <a class="btn btn-dark" href="/migrate-from-lemon-squeezy/" data-i18n="alert.btn">Migration Guide &rarr;</a>
+      </div>
+      <div class="hero-meta">
+        <span class="badge badge-green">9 Platforms Modeled</span>
+        <span class="badge badge-blue">Includes Hidden +1.5% Intl &amp; +0.5% Sub Add-Ons</span>
+        <span class="badge badge-amber">Global VAT / Sales Tax Comparison</span>
+      </div>
+      <h1 data-i18n="hero.title">True SaaS Payment &amp; Merchant of Record (MoR) Fee Calculator</h1>
+      <p class="lead" data-i18n="hero.lead">
+        Headline rates lie. Stripe's 2.9%+$0.30 quietly climbs past 5.6% with international cards, Billing, and Tax—while some MoRs stack +1.5% international surcharges. Simulate your real take-home profit across 9 providers instantly.
+      </p>
+      
+      
+  <div id="ms-calc" data-default-current="lemon-squeezy" class="calc-layout">
+    <div class="card no-print">
+      <h3 style="margin:0 0 14px" data-i18n="calc.title">Your SaaS Billing Profile</h3>
+      <div class="field-row">
+        <div class="field">
+          <label for="ms-price" data-i18n="calc.price">Price per Sale ($)</label>
+          <input id="ms-price" type="number" min="1" value="29" />
+        </div>
+        <div class="field">
+          <label for="ms-orders" data-i18n="calc.orders">Monthly Orders</label>
+          <input id="ms-orders" type="number" min="1" value="150" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="ms-intl"><span data-i18n="calc.intl">International Buyers %</span><span id="ms-intl-val" class="mono">50%</span></label>
+        <input id="ms-intl" type="range" min="0" max="100" step="5" value="50" />
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="calc.subTitle">Recurring Subscriptions</strong><div style="font-size:0.75rem;color:var(--text-soft)" data-i18n="calc.subSub">Triggers +0.5%–1.2% add-ons on some providers</div></div>
+        <input id="ms-sub" type="checkbox" checked style="width:18px;height:18px" />
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="calc.morTitle">Require MoR Global Tax</strong><div style="font-size:0.75rem;color:var(--text-soft)" data-i18n="calc.morSub">Exclude DIY Stripe where you file VAT/Sales Tax</div></div>
+        <input id="ms-mor-only" type="checkbox" checked style="width:18px;height:18px" />
+      </div>
+      <div class="field">
+        <label for="ms-current" data-i18n="calc.current">Compare Savings Against Current Provider</label>
+        <select id="ms-current"></select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button type="button" id="ms-btn-share" class="btn btn-primary" data-i18n="btn.share">Copy Share Link</button>
+        <button type="button" id="ms-btn-csv" class="btn btn-outline" data-i18n="btn.csv">Export CSV Audit</button>
+        <button type="button" id="ms-btn-print" class="btn btn-dark" data-i18n="btn.print">Print PDF Report</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="kpi.gross">Monthly Gross Volume</div>
+          <div class="kpi-value mono" id="ms-kpi-gross">$0</div>
+          <div class="kpi-sub" data-i18n="kpi.grossSub">Before payment &amp; MoR fees</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="kpi.winner">Lowest-Fee Winner</div>
+          <div class="kpi-value" id="ms-kpi-winner" style="color:var(--accent-dark)">—</div>
+          <div class="kpi-sub" id="ms-kpi-winner-sub">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="kpi.save">Annual Fee Savings</div>
+          <div class="kpi-value mono" id="ms-kpi-save" style="color:var(--accent-dark)">$0/yr</div>
+          <div class="kpi-sub" id="ms-kpi-save-sub">—</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th.prov">Provider</th>
+              <th data-i18n="th.eff">Effective Fee</th>
+              <th data-i18n="th.fees">Monthly Fees</th>
+              <th data-i18n="th.net">Monthly Net Take-Home</th>
+              <th data-i18n="th.tax">Global Tax</th>
+            </tr>
+          </thead>
+          <tbody id="ms-rank-tbody"></tbody>
+        </table>
+      </div>
+      <div class="disclosure-bar" data-i18n="calc.note">
+        <strong>Objective Comparison Note:</strong> Table ranks strictly by published transaction + recurring + international card math. Always factor in payout wire/FX fees (e.g. Creem transfer fees vs Paddle ACH/SEPA thresholds) and B2B enterprise VAT invoicing maturity before choosing.
+      </div>
+    </div>
+  </div>
+    </section>
+
+    
+  <section class="section">
+    <div class="section-head">
+      <h2 data-i18n="aff.title">Recommended MoR &amp; Global Payout Stack</h2>
+      <p data-i18n="aff.sub">Cut both checkout fees and cross-border FX wire losses — partner links keep MoRSwitch free.</p>
+    </div>
+    <div class="grid-4">
+      
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">3.9% + $0.40 · 0% Intl Surcharge</span>
+            <h3>Creem (Lowest Flat MoR)</h3>
+            <p>Built for bootstrapped SaaS &amp; AI founders migrating off Lemon Squeezy. Handles tax in 50+ countries without international card markups.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.creem.io/?utm_source=morswitch" data-track="aff-creem" target="_blank" rel="noopener sponsored">Start with Creem &rarr;</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">5.0% + $0.50 · Full Global Tax</span>
+            <h3>Paddle (Enterprise B2B MoR)</h3>
+            <p>The battle-tested MoR for scaling B2B SaaS needing automated VAT invoicing, multi-currency checkout, and chargeback protection.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.paddle.com/?utm_source=morswitch" data-track="aff-paddle" target="_blank" rel="noopener sponsored">Explore Paddle &rarr;</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">Save 2%–4% on FX Payouts</span>
+            <h3>Wise Business Multi-Currency</h3>
+            <p>Receive USD, EUR, and GBP payouts from MoRs with mid-market exchange rates instead of losing 3%+ to traditional bank wires.</p>
+          </div>
+          <a class="btn btn-outline" href="https://wise.com/business/?utm_source=morswitch" data-track="aff-wise" target="_blank" rel="noopener sponsored">Cut FX Payout Fees &rarr;</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="badge badge-green">Global SaaS Payout Accounts</span>
+            <h3>Airwallex Global Treasury</h3>
+            <p>Open local receiving accounts in 20+ currencies for international founders operating US/HK/SG/EU entities.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.airwallex.com/?utm_source=morswitch" data-track="aff-airwallex" target="_blank" rel="noopener sponsored">Open Global Account &rarr;</a>
+        </div>
+    </div>
+  </section>
+
+    <section class="section" id="comparisons">
+      <div class="section-head">
+        <h2 data-i18n="cmp.title">Head-to-Head SaaS Payment &amp; MoR Comparisons (28 Matchups)</h2>
+        <p data-i18n="cmp.sub">Exact take-home fee deltas, international surcharges, and global tax liability side-by-side.</p>
+      </div>
+      <div class="link-grid">
+        
+          <a class="link-tile" href="/compare/creem-vs-paddle/">
+            <div class="tile-title">Creem vs Paddle</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs 5.0% + $0.50 all-in</div>
+          </a>
+          <a class="link-tile" href="/compare/creem-vs-polar-pro/">
+            <div class="tile-title">Creem vs Polar.sh (Pro Tier)</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs 3.8% + $0.40 + $20/mo (+1.5% intl)</div>
+          </a>
+          <a class="link-tile" href="/compare/creem-vs-dodo-payments/">
+            <div class="tile-title">Creem vs Dodo Payments</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs 4.0% + $0.40 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/creem-vs-stripe-global/">
+            <div class="tile-title">Creem vs Stripe (Global + Billing + Tax)</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs 2.9% + $0.30 + add-ons (~5.6% eff.)</div>
+          </a>
+          <a class="link-tile" href="/compare/creem-vs-fastspring/">
+            <div class="tile-title">Creem vs FastSpring</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs ~5.9% + $0.50 baseline (custom volume)</div>
+          </a>
+          <a class="link-tile" href="/compare/creem-vs-gumroad/">
+            <div class="tile-title">Creem vs Gumroad</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs 10% + $0.50 direct (30% Discover)</div>
+          </a>
+          <a class="link-tile" href="/compare/creem-vs-lemon-squeezy/">
+            <div class="tile-title">Creem vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">3.9% + $0.40 flat vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/paddle-vs-polar-pro/">
+            <div class="tile-title">Paddle vs Polar.sh (Pro Tier)</div>
+            <div class="tile-meta">5.0% + $0.50 all-in vs 3.8% + $0.40 + $20/mo (+1.5% intl)</div>
+          </a>
+          <a class="link-tile" href="/compare/paddle-vs-dodo-payments/">
+            <div class="tile-title">Paddle vs Dodo Payments</div>
+            <div class="tile-meta">5.0% + $0.50 all-in vs 4.0% + $0.40 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/paddle-vs-stripe-global/">
+            <div class="tile-title">Paddle vs Stripe (Global + Billing + Tax)</div>
+            <div class="tile-meta">5.0% + $0.50 all-in vs 2.9% + $0.30 + add-ons (~5.6% eff.)</div>
+          </a>
+          <a class="link-tile" href="/compare/paddle-vs-fastspring/">
+            <div class="tile-title">Paddle vs FastSpring</div>
+            <div class="tile-meta">5.0% + $0.50 all-in vs ~5.9% + $0.50 baseline (custom volume)</div>
+          </a>
+          <a class="link-tile" href="/compare/paddle-vs-gumroad/">
+            <div class="tile-title">Paddle vs Gumroad</div>
+            <div class="tile-meta">5.0% + $0.50 all-in vs 10% + $0.50 direct (30% Discover)</div>
+          </a>
+          <a class="link-tile" href="/compare/paddle-vs-lemon-squeezy/">
+            <div class="tile-title">Paddle vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">5.0% + $0.50 all-in vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/polar-pro-vs-dodo-payments/">
+            <div class="tile-title">Polar.sh (Pro Tier) vs Dodo Payments</div>
+            <div class="tile-meta">3.8% + $0.40 + $20/mo (+1.5% intl) vs 4.0% + $0.40 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/polar-pro-vs-stripe-global/">
+            <div class="tile-title">Polar.sh (Pro Tier) vs Stripe (Global + Billing + Tax)</div>
+            <div class="tile-meta">3.8% + $0.40 + $20/mo (+1.5% intl) vs 2.9% + $0.30 + add-ons (~5.6% eff.)</div>
+          </a>
+          <a class="link-tile" href="/compare/polar-pro-vs-fastspring/">
+            <div class="tile-title">Polar.sh (Pro Tier) vs FastSpring</div>
+            <div class="tile-meta">3.8% + $0.40 + $20/mo (+1.5% intl) vs ~5.9% + $0.50 baseline (custom volume)</div>
+          </a>
+          <a class="link-tile" href="/compare/polar-pro-vs-gumroad/">
+            <div class="tile-title">Polar.sh (Pro Tier) vs Gumroad</div>
+            <div class="tile-meta">3.8% + $0.40 + $20/mo (+1.5% intl) vs 10% + $0.50 direct (30% Discover)</div>
+          </a>
+          <a class="link-tile" href="/compare/polar-pro-vs-lemon-squeezy/">
+            <div class="tile-title">Polar.sh (Pro Tier) vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">3.8% + $0.40 + $20/mo (+1.5% intl) vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/dodo-payments-vs-stripe-global/">
+            <div class="tile-title">Dodo Payments vs Stripe (Global + Billing + Tax)</div>
+            <div class="tile-meta">4.0% + $0.40 (+1.5% intl, +0.5% sub) vs 2.9% + $0.30 + add-ons (~5.6% eff.)</div>
+          </a>
+          <a class="link-tile" href="/compare/dodo-payments-vs-fastspring/">
+            <div class="tile-title">Dodo Payments vs FastSpring</div>
+            <div class="tile-meta">4.0% + $0.40 (+1.5% intl, +0.5% sub) vs ~5.9% + $0.50 baseline (custom volume)</div>
+          </a>
+          <a class="link-tile" href="/compare/dodo-payments-vs-gumroad/">
+            <div class="tile-title">Dodo Payments vs Gumroad</div>
+            <div class="tile-meta">4.0% + $0.40 (+1.5% intl, +0.5% sub) vs 10% + $0.50 direct (30% Discover)</div>
+          </a>
+          <a class="link-tile" href="/compare/dodo-payments-vs-lemon-squeezy/">
+            <div class="tile-title">Dodo Payments vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">4.0% + $0.40 (+1.5% intl, +0.5% sub) vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/stripe-global-vs-fastspring/">
+            <div class="tile-title">Stripe (Global + Billing + Tax) vs FastSpring</div>
+            <div class="tile-meta">2.9% + $0.30 + add-ons (~5.6% eff.) vs ~5.9% + $0.50 baseline (custom volume)</div>
+          </a>
+          <a class="link-tile" href="/compare/stripe-global-vs-gumroad/">
+            <div class="tile-title">Stripe (Global + Billing + Tax) vs Gumroad</div>
+            <div class="tile-meta">2.9% + $0.30 + add-ons (~5.6% eff.) vs 10% + $0.50 direct (30% Discover)</div>
+          </a>
+          <a class="link-tile" href="/compare/stripe-global-vs-lemon-squeezy/">
+            <div class="tile-title">Stripe (Global + Billing + Tax) vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">2.9% + $0.30 + add-ons (~5.6% eff.) vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/fastspring-vs-gumroad/">
+            <div class="tile-title">FastSpring vs Gumroad</div>
+            <div class="tile-meta">~5.9% + $0.50 baseline (custom volume) vs 10% + $0.50 direct (30% Discover)</div>
+          </a>
+          <a class="link-tile" href="/compare/fastspring-vs-lemon-squeezy/">
+            <div class="tile-title">FastSpring vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">~5.9% + $0.50 baseline (custom volume) vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+          <a class="link-tile" href="/compare/gumroad-vs-lemon-squeezy/">
+            <div class="tile-title">Gumroad vs Lemon Squeezy (Legacy / Sunset)</div>
+            <div class="tile-meta">10% + $0.50 direct (30% Discover) vs 5.0% + $0.50 (+1.5% intl, +0.5% sub)</div>
+          </a>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <h2 data-i18n="prc.title">Fee Breakdown by Exact SaaS Plan Price</h2>
+        <p data-i18n="prc.sub">Fixed $0.30–$0.50 fees hurt $9 plans far more than $199 plans. Inspect your exact price point.</p>
+      </div>
+      <div class="link-grid">
+        
+          <a class="link-tile" href="/pricing/9-month-saas/">
+            <div class="tile-title">$9/mo Micro-SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 200 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/19-month-saas/">
+            <div class="tile-title">$19/mo Indie SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 150 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/29-month-saas/">
+            <div class="tile-title">$29/mo Pro SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 120 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/49-month-saas/">
+            <div class="tile-title">$49/mo B2B SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 100 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/79-month-saas/">
+            <div class="tile-title">$79/mo Team SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 80 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/99-month-saas/">
+            <div class="tile-title">$99/mo Growth SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 60 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/199-month-saas/">
+            <div class="tile-title">$199/mo Agency SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 40 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/299-month-saas/">
+            <div class="tile-title">$299/mo Enterprise SaaS Fee Comparison</div>
+            <div class="tile-meta">Recurring Subscription · 25 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/9-digital-product/">
+            <div class="tile-title">$9 One-Time Digital Template Fee Comparison</div>
+            <div class="tile-meta">One-Time Purchase · 300 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/29-digital-product/">
+            <div class="tile-title">$29 Digital Product / Boilerplate Fee Comparison</div>
+            <div class="tile-meta">One-Time Purchase · 150 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/49-lifetime-deal/">
+            <div class="tile-title">$49 Lifetime Deal (LTD) Fee Comparison</div>
+            <div class="tile-meta">One-Time Purchase · 100 orders/mo benchmark</div>
+          </a>
+          <a class="link-tile" href="/pricing/99-course-or-kit/">
+            <div class="tile-title">$99 SaaS Kit / Course Fee Comparison</div>
+            <div class="tile-meta">One-Time Purchase · 60 orders/mo benchmark</div>
+          </a>
+      </div>
+    </section>
+
+    <section class="section" id="markets">
+      <div class="section-head">
+        <h2 data-i18n="mkt.title">Global SaaS Tax &amp; Cross-Border Payout Guides</h2>
+        <p data-i18n="mkt.sub">Economic nexus thresholds, €0 EU/UK VAT traps, and best MoR rails by founder geography.</p>
+      </div>
+      <div class="link-grid">
+        
+          <a class="link-tile" href="/markets/us-sales-tax/">
+            <div class="tile-title">US Sales Tax</div>
+            <div class="tile-meta">0%–10.25% (State + Local)</div>
+          </a>
+          <a class="link-tile" href="/markets/eu-vat/">
+            <div class="tile-title">EU VAT (27 States)</div>
+            <div class="tile-meta">17%–27% VAT (Zero-rated for valid B2B VAT IDs via Reverse Charge)</div>
+          </a>
+          <a class="link-tile" href="/markets/uk-vat/">
+            <div class="tile-title">UK VAT</div>
+            <div class="tile-meta">20% standard VAT (B2B reverse charge if UK VAT number validated)</div>
+          </a>
+          <a class="link-tile" href="/markets/china-indie-exporter/">
+            <div class="tile-title">China Indie Exporter</div>
+            <div class="tile-meta">Global buyer VAT/GST handled by MoR</div>
+          </a>
+          <a class="link-tile" href="/markets/india-sea-founder/">
+            <div class="tile-title">India &amp; SEA Founders</div>
+            <div class="tile-meta">Export of services typically zero-rated locally; buyer-country VAT handled by MoR</div>
+          </a>
+          <a class="link-tile" href="/markets/canada-gst-hst/">
+            <div class="tile-title">Canada GST/HST</div>
+            <div class="tile-meta">5%–15% depending on province</div>
+          </a>
+          <a class="link-tile" href="/markets/australia-gst/">
+            <div class="tile-title">Australia GST</div>
+            <div class="tile-meta">10% flat GST on digital services</div>
+          </a>
+          <a class="link-tile" href="/markets/japan-jct/">
+            <div class="tile-title">Japan JCT</div>
+            <div class="tile-meta">10% Japanese Consumption Tax</div>
+          </a>
+      </div>
+    </section>
+
+    
+  <div class="sister-banner">
+    <div>
+      <span class="badge badge-blue" data-i18n="sister.tag">SISTER TOOL · AI API MARGINS</span>
+      <div style="font-weight:700;margin-top:4px" data-i18n="sister.title">TokenMargin — AI Agent API Cost &amp; SaaS Gross Margin Calculator</div>
+      <div style="font-size:0.86rem;color:var(--text-muted)">Running an AI SaaS? Combine these MoR fees with live LLM API token costs &amp; 5x power-user stress tests on TokenMargin.</div>
+    </div>
+    <a class="btn btn-primary" href="https://tokenmargin.pages.dev" data-track="sister-tokenmargin" data-i18n="sister.btn" target="_blank" rel="noopener">Open TokenMargin &rarr;</a>
+  </div>
+    
+  <section class="newsletter-box">
+    <div>
+      <span class="badge badge-green" style="margin-bottom:8px" data-i18n="nl.tag">FOUNDER TAX &amp; FEE BRIEF</span>
+      <h2 data-i18n="nl.title">Get MoR Fee Changes &amp; Global SaaS Tax Threshold Alerts</h2>
+      <p data-i18n="nl.desc">Monthly founder brief covering Merchant of Record pricing updates, Lemon Squeezy sunset deadlines, and VAT/Sales Tax nexus changes.</p>
+    </div>
+    <form class="newsletter-form" action="" method="POST">
+      <input type="email" name="email" required placeholder="founder@saas.com" aria-label="Email address" />
+      <button type="submit" class="btn btn-primary" data-i18n="nl.btn">Subscribe Free</button>
+      <div class="newsletter-msg" aria-live="polite"></div>
+    </form>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div style="max-width:740px">
+        <strong>MoRSwitch</strong> — True SaaS Payment, Merchant of Record (MoR) Fee &amp; Lemon Squeezy Migration Calculator
+        <div style="margin-top:4px">Rates verified as of 2026-12-13. Informational estimates; consult a tax advisor for local nexus obligations.</div>
+        <div style="margin-top:6px;font-size:0.78rem;color:var(--text-soft)">Editorial &amp; Affiliate Disclosure: MoRSwitch is 100% free and reader-supported. Some outbound links to payment providers or FX platforms are affiliate links—clicking them never increases your rate and never changes our mathematical fee formulas.</div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/migrate-from-lemon-squeezy/" data-i18n="nav.migrate">Lemon Squeezy Migration</a>
+        <a href="/legal/#terms" data-i18n="footer.terms">Terms</a>
+        <a href="/legal/#privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="/legal/#disclosure" data-i18n="footer.disclosure">Disclosure</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+  
+</body>
+</html>

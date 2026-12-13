@@ -1,0 +1,256 @@
+[
+  {
+    "id": "creem",
+    "slug": "creem",
+    "name": "Creem",
+    "type": "Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "3.9% + $0.40 flat",
+    "basePercent": 0.039,
+    "fixedFee": 0.40,
+    "intlSurcharge": 0,
+    "subSurcharge": 0,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "$7 wire or ~1% transfer depending on method",
+    "handlesGlobalTax": true,
+    "taxCountries": "50+ countries",
+    "chargebackFee": "$15–$25 admin",
+    "bestFor": "Bootstrapped indie SaaS, AI apps & Lemon Squeezy migrants seeking the lowest flat all-in MoR rate.",
+    "pros": [
+      "Lowest public flat MoR rate (3.9% + $0.40) with zero monthly fee",
+      "Zero international card surcharge (huge win if 40%+ buyers are outside the US)",
+      "Zero extra subscription surcharge & built-in affiliate split tooling"
+    ],
+    "cons": [
+      "Payout transfer fees apply on smaller/frequent withdrawals",
+      "Newer ecosystem compared to 10-year enterprise players like Paddle"
+    ],
+    "url": "https://www.creem.io/?utm_source=morswitch"
+  },
+  {
+    "id": "paddle",
+    "slug": "paddle",
+    "name": "Paddle",
+    "type": "Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "5.0% + $0.50 all-in",
+    "basePercent": 0.05,
+    "fixedFee": 0.50,
+    "intlSurcharge": 0,
+    "subSurcharge": 0,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "Weekly payouts; free via ACH/SEPA/Wire thresholds",
+    "handlesGlobalTax": true,
+    "taxCountries": "200+ territories",
+    "chargebackFee": "Handled by Paddle (MoR liability)",
+    "bestFor": "Scaling B2B SaaS needing bulletproof global VAT invoicing, localized checkout, and predictable flat pricing.",
+    "pros": [
+      "All-in 5% + $0.50 with zero hidden international card or subscription add-ons",
+      "Gold-standard B2B VAT ID validation, invoicing, and Retain churn recovery",
+      "Absorbs global tax registration, filing, and audit liability"
+    ],
+    "cons": [
+      "Stricter onboarding and domain compliance review before going live",
+      "Higher headline fee than Creem or Polar Pro at mid-scale"
+    ],
+    "url": "https://www.paddle.com/?utm_source=morswitch"
+  },
+  {
+    "id": "polar-pro",
+    "slug": "polar-pro",
+    "name": "Polar.sh (Pro Tier)",
+    "type": "Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "3.8% + $0.40 + $20/mo (+1.5% intl)",
+    "basePercent": 0.038,
+    "fixedFee": 0.40,
+    "intlSurcharge": 0.015,
+    "subSurcharge": 0,
+    "monthlyPlatformFee": 20,
+    "fxBuffer": 0,
+    "payoutNote": "Stripe Connect payout fees (~$2/mo + 0.25% + $0.25)",
+    "handlesGlobalTax": true,
+    "taxCountries": "Global MoR",
+    "chargebackFee": "$15 non-refundable",
+    "bestFor": "Developer tools, open-source SaaS, and US-heavy customer bases scaling past $2,000/mo MRR.",
+    "pros": [
+      "Developer-first open-source stack with GitHub & license key primitives",
+      "Low 3.8% + $0.40 domestic rate (scales down to 3.4% + $0.30 on higher plans)",
+      "No extra subscription surcharge"
+    ],
+    "cons": [
+      "+1.5% international card surcharge pushes effective global rate past 4.5%–5.3%",
+      "Requires $20/mo platform fee (or 5%+$0.50 on Free Starter tier)"
+    ],
+    "url": "https://polar.sh/?utm_source=morswitch"
+  },
+  {
+    "id": "polar-starter",
+    "slug": "polar-starter",
+    "name": "Polar.sh (Starter Free)",
+    "type": "Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "5.0% + $0.50 (+1.5% intl)",
+    "basePercent": 0.05,
+    "fixedFee": 0.50,
+    "intlSurcharge": 0.015,
+    "subSurcharge": 0,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "Stripe Connect payout fees (~$2/mo + 0.25% + $0.25)",
+    "handlesGlobalTax": true,
+    "taxCountries": "Global MoR",
+    "chargebackFee": "$15 non-refundable",
+    "bestFor": "Early-stage developer products testing initial monetization with $0 monthly platform commitment.",
+    "pros": [
+      "$0 monthly fee to launch fast",
+      "Clean API, usage-based ingestion, and license automation"
+    ],
+    "cons": [
+      "5.0% + $0.50 plus +1.5% international surcharge becomes expensive quickly once MRR passes $1,700/mo (upgrade to Pro)"
+    ],
+    "url": "https://polar.sh/?utm_source=morswitch"
+  },
+  {
+    "id": "dodo-payments",
+    "slug": "dodo-payments",
+    "name": "Dodo Payments",
+    "type": "Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "4.0% + $0.40 (+1.5% intl, +0.5% sub)",
+    "basePercent": 0.04,
+    "fixedFee": 0.40,
+    "intlSurcharge": 0.015,
+    "subSurcharge": 0.005,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "Free payouts above $1,000 ($5 under $1,000)",
+    "handlesGlobalTax": true,
+    "taxCountries": "Global MoR",
+    "chargebackFee": "$30 dispute fee",
+    "bestFor": "Global indie founders (including India, Asia & emerging markets) needing fast MoR onboarding.",
+    "pros": [
+      "Fast self-serve onboarding with strong support for non-US/emerging market founders",
+      "4% + $0.40 competitive base rate for one-time US card sales",
+      "Free payouts once balance exceeds $1,000"
+    ],
+    "cons": [
+      "Modular add-ons (+1.5% intl, +0.5% recurring, +3% PayPal/BNPL) stack up for global SaaS subscriptions",
+      "$30 chargeback fee and $1 refund fee"
+    ],
+    "url": "https://dodopayments.com/?utm_source=morswitch"
+  },
+  {
+    "id": "stripe-global",
+    "slug": "stripe-global",
+    "name": "Stripe (Global + Billing + Tax)",
+    "type": "Payment Gateway / PSP (DIY Tax)",
+    "status": "active",
+    "headline": "2.9% + $0.30 + add-ons (~5.6% eff.)",
+    "basePercent": 0.029,
+    "fixedFee": 0.30,
+    "intlSurcharge": 0.025,
+    "subSurcharge": 0.012,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "Direct bank settlement; you manage tax filings & CPA fees",
+    "handlesGlobalTax": false,
+    "taxCountries": "Calculates only (You register & file)",
+    "chargebackFee": "$15 dispute fee",
+    "bestFor": "US-incorporated SaaS with 80%+ domestic customers and an accountant handling multi-state/VAT compliance.",
+    "pros": [
+      "Unmatched checkout conversion, ecosystem integrations, and lowest US domestic card rate (2.9% + $0.30)",
+      "Full control over merchant relationship and customer billing data"
+    ],
+    "cons": [
+      "NOT a Merchant of Record: you carry legal liability to register and file sales tax/VAT globally",
+      "Hidden stacking: +1.5% intl cards + 1.0% FX + 0.7% Stripe Billing + 0.5% Stripe Tax often equals or exceeds MoR fees"
+    ],
+    "url": "https://stripe.com/?utm_source=morswitch"
+  },
+  {
+    "id": "fastspring",
+    "slug": "fastspring",
+    "name": "FastSpring",
+    "type": "Enterprise Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "~5.9% + $0.50 baseline (custom volume)",
+    "basePercent": 0.059,
+    "fixedFee": 0.50,
+    "intlSurcharge": 0,
+    "subSurcharge": 0,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "Negotiated enterprise terms & multi-currency settlement",
+    "handlesGlobalTax": true,
+    "taxCountries": "200+ regions",
+    "chargebackFee": "Managed under custom MoR contract",
+    "bestFor": "Established software/SaaS businesses ($500K+ ARR) able to negotiate volume-discounted custom MoR rates.",
+    "pros": [
+      "Mature enterprise compliance, localized payment methods, and dedicated account support",
+      "Custom rates can drop to 3.5%–4.5% at high annual processing volume"
+    ],
+    "cons": [
+      "Sales-gated pricing; baseline ~5.9% is steep for early-stage indie hackers",
+      "Slower onboarding than self-serve developer MoRs"
+    ],
+    "url": "https://fastspring.com/?utm_source=morswitch"
+  },
+  {
+    "id": "gumroad",
+    "slug": "gumroad",
+    "name": "Gumroad",
+    "type": "Creator Merchant of Record (MoR)",
+    "status": "active",
+    "headline": "10% + $0.50 direct (30% Discover)",
+    "basePercent": 0.10,
+    "fixedFee": 0.50,
+    "intlSurcharge": 0,
+    "subSurcharge": 0,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "Weekly payouts via bank/PayPal",
+    "handlesGlobalTax": true,
+    "taxCountries": "Global MoR",
+    "chargebackFee": "Absorbed in 10% platform take",
+    "bestFor": "Zero-code creators selling ebooks, templates, and digital downloads under $1K/mo who prioritize instant setup.",
+    "pros": [
+      "Launch a checkout page in 5 minutes with full global VAT handling",
+      "Built-in Discover marketplace (at 30% fee)"
+    ],
+    "cons": [
+      "10% + $0.50 direct fee takes 2x–2.5x more of your revenue than Creem or Paddle once sales scale",
+      "Limited SaaS subscription webhooks, seat metering, and B2B invoicing"
+    ],
+    "url": "https://gumroad.com/?utm_source=morswitch"
+  },
+  {
+    "id": "lemon-squeezy",
+    "slug": "lemon-squeezy",
+    "name": "Lemon Squeezy (Legacy / Sunset)",
+    "type": "Merchant of Record (Winding Down)",
+    "status": "sunset",
+    "headline": "5.0% + $0.50 (+1.5% intl, +0.5% sub)",
+    "basePercent": 0.05,
+    "fixedFee": 0.50,
+    "intlSurcharge": 0.015,
+    "subSurcharge": 0.005,
+    "monthlyPlatformFee": 0,
+    "fxBuffer": 0,
+    "payoutNote": "SUNSET WARNING: Payment processing shutting down — migrate active subscriptions",
+    "handlesGlobalTax": true,
+    "taxCountries": "Legacy MoR (Migrating off)",
+    "chargebackFee": "Legacy",
+    "bestFor": "Reference benchmark only — existing Lemon Squeezy stores must migrate to Creem, Paddle, Polar, Dodo, or Stripe.",
+    "pros": [
+      "Historically beloved developer UX and quick SaaS setup"
+    ],
+    "cons": [
+      "Stopped accepting new stores and winding down payment processing",
+      "Stacked fees (5% + $0.50 + 1.5% intl + 0.5% sub) routinely reached 7%–9% effective drag"
+    ],
+    "url": "/migrate-from-lemon-squeezy/"
+  }
+]

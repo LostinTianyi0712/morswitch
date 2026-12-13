@@ -1,0 +1,14 @@
+[
+  { "slug": "9-month-saas", "price": 9, "isSubscription": true, "orders": 200, "intlShare": 0.5, "label": "$9/mo Micro-SaaS" },
+  { "slug": "19-month-saas", "price": 19, "isSubscription": true, "orders": 150, "intlShare": 0.5, "label": "$19/mo Indie SaaS" },
+  { "slug": "29-month-saas", "price": 29, "isSubscription": true, "orders": 120, "intlShare": 0.5, "label": "$29/mo Pro SaaS" },
+  { "slug": "49-month-saas", "price": 49, "isSubscription": true, "orders": 100, "intlShare": 0.5, "label": "$49/mo B2B SaaS" },
+  { "slug": "79-month-saas", "price": 79, "isSubscription": true, "orders": 80, "intlShare": 0.5, "label": "$79/mo Team SaaS" },
+  { "slug": "99-month-saas", "price": 99, "isSubscription": true, "orders": 60, "intlShare": 0.5, "label": "$99/mo Growth SaaS" },
+  { "slug": "199-month-saas", "price": 199, "isSubscription": true, "orders": 40, "intlShare": 0.5, "label": "$199/mo Agency SaaS" },
+  { "slug": "299-month-saas", "price": 299, "isSubscription": true, "orders": 25, "intlShare": 0.4, "label": "$299/mo Enterprise SaaS" },
+  { "slug": "9-digital-product", "price": 9, "isSubscription": false, "orders": 300, "intlShare": 0.55, "label": "$9 One-Time Digital Template" },
+  { "slug": "29-digital-product", "price": 29, "isSubscription": false, "orders": 150, "intlShare": 0.55, "label": "$29 Digital Product / Boilerplate" },
+  { "slug": "49-lifetime-deal", "price": 49, "isSubscription": false, "orders": 100, "intlShare": 0.55, "label": "$49 Lifetime Deal (LTD)" },
+  { "slug": "99-course-or-kit", "price": 99, "isSubscription": false, "orders": 60, "intlShare": 0.5, "label": "$99 SaaS Kit / Course" }
+]

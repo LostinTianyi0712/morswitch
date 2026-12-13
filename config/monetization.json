@@ -1,0 +1,86 @@
+{
+  "site": {
+    "name": "MoRSwitch",
+    "tagline": "True SaaS Payment, Merchant of Record (MoR) Fee & Lemon Squeezy Migration Calculator",
+    "domain": "https://morswitch.pages.dev",
+    "contactEmail": "hello@morswitch.pages.dev",
+    "updatedDate": "2026-12-13"
+  },
+  "analytics": {
+    "cloudflareBeaconToken": ""
+  },
+  "disclosure": {
+    "affiliateNotice": "Editorial & Affiliate Disclosure: MoRSwitch is 100% free and reader-supported. Some outbound links to payment providers or FX platforms are affiliate links—clicking them never increases your rate and never changes our mathematical fee formulas.",
+    "methodologyNote": "Ranking Methodology: Providers are ranked strictly by effective total cost (base % + international card surcharge × intl share + subscription add-on + fixed per-order fee + monthly platform fee). Always weigh payout fees, onboarding speed, and B2B enterprise VAT invoicing (e.g., Paddle vs Creem) alongside raw fee savings."
+  },
+  "sisterSite": {
+    "name": "TokenMargin",
+    "url": "https://tokenmargin.pages.dev",
+    "tagline": "Running an AI SaaS? Combine these MoR fees with live LLM API token costs & 5x power-user stress tests on TokenMargin."
+  },
+  "newsletter": {
+    "enabled": true,
+    "title": "Get MoR Fee Changes & Global SaaS Tax Threshold Alerts",
+    "description": "Monthly founder brief covering Merchant of Record pricing updates, Lemon Squeezy sunset deadlines, and VAT/Sales Tax nexus changes.",
+    "formAction": "",
+    "placeholder": "founder@saas.com",
+    "buttonText": "Subscribe Free"
+  },
+  "ads": {
+    "enabled": false,
+    "adsenseClientId": "ca-pub-XXXXXXXXXXXXXXXX"
+  },
+  "sponsorSlot": {
+    "enabled": false,
+    "badge": "SPONSORED PARTNER",
+    "title": "Reach Profitable SaaS Founders Actively Switching Payment Providers",
+    "description": "High-intent B2B placement across 60+ MoR fee calculators, Stripe vs Paddle pages, and Lemon Squeezy migration guides.",
+    "ctaText": "Sponsor MoRSwitch ($399/mo)",
+    "ctaUrl": "mailto:hello@morswitch.example.com?subject=MoRSwitch%20Sponsorship"
+  },
+  "migrationKit": {
+    "enabled": false,
+    "productName": "Free SaaS Payment Migration Playbook",
+    "priceLabel": "100% Free",
+    "checkoutUrl": "",
+    "features": [
+      "4-Phase Zero-Downtime Lemon Squeezy Migration Checklist",
+      "Interactive 9-Provider Effective Fee & International Surcharge Calculator",
+      "Instant CSV Audit Export, Print PDF Report & Shareable Audit Links"
+    ]
+  },
+  "affiliates": [
+    {
+      "id": "creem",
+      "name": "Creem (Lowest Flat MoR)",
+      "badge": "3.9% + $0.40 · 0% Intl Surcharge",
+      "description": "Built for bootstrapped SaaS & AI founders migrating off Lemon Squeezy. Handles tax in 50+ countries without international card markups.",
+      "ctaText": "Start with Creem",
+      "url": "https://www.creem.io/?utm_source=morswitch"
+    },
+    {
+      "id": "paddle",
+      "name": "Paddle (Enterprise B2B MoR)",
+      "badge": "5.0% + $0.50 · Full Global Tax",
+      "description": "The battle-tested MoR for scaling B2B SaaS needing automated VAT invoicing, multi-currency checkout, and chargeback protection.",
+      "ctaText": "Explore Paddle",
+      "url": "https://www.paddle.com/?utm_source=morswitch"
+    },
+    {
+      "id": "wise",
+      "name": "Wise Business Multi-Currency",
+      "badge": "Save 2%–4% on FX Payouts",
+      "description": "Receive USD, EUR, and GBP payouts from MoRs with mid-market exchange rates instead of losing 3%+ to traditional bank wires.",
+      "ctaText": "Cut FX Payout Fees",
+      "url": "https://wise.com/business/?utm_source=morswitch"
+    },
+    {
+      "id": "airwallex",
+      "name": "Airwallex Global Treasury",
+      "badge": "Global SaaS Payout Accounts",
+      "description": "Open local receiving accounts in 20+ currencies for international founders operating US/HK/SG/EU entities.",
+      "ctaText": "Open Global Account",
+      "url": "https://www.airwallex.com/?utm_source=morswitch"
+    }
+  ]
+}
